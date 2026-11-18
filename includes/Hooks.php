@@ -103,7 +103,8 @@ class Hooks implements ParserFirstCallInitHook {
 		if ( $link ) {
 			$anchorParams = [ 'href' => $link ];
 		}
-		$main = Html::rawElement( 'span', [ 'class' => 'ext-linkcards-main' ], $title . ' ' . $args['body'] );
+		$body = \Sanitizer::removeSomeTags( (string)$args['body'] );
+		$main = Html::rawElement( 'span', [ 'class' => 'ext-linkcards-main' ], $title . ' ' . $body );
 		$anchor = Html::rawElement( 'a', $anchorParams, $this->getImageHtml( $parser, $args ) . ' ' . $main );
 		// Set per-row count to account for the gutter set in link-cards.less (of 1em).
 		$cardStyle = isset( $args['perrow'] ) ? 'flex-basis: calc(' . ( 100 / $args['perrow'] ) . '% - 1em)' : null;
